@@ -7,8 +7,14 @@ const path = require("path");
 //const { v4: uuidv4 } = require('uuid'); //not working
 const crypto = require('crypto');
 
+//require override package -> GET OR POST to PATCH, PUT OR DELETE
+const methodOverride = require("method-override");
+
 //parsing every type of data
 app.use(express.urlencoded({ extended: true }));
+
+//override method
+app.use(methodOverride("_method"));
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -31,7 +37,7 @@ let posts = [
     {
         id: crypto.randomUUID(),
         username : "RahulKumar",
-        content : "I got selecting for my 1st internship!",
+        content : "I got selected for my 1st internship!",
     }
 ]
 
@@ -70,6 +76,27 @@ app.get("/posts/:id", (req, res) => {
     //console.log(post);
     //res.send("request working");
     res.render("show.ejs", { post });
+});
+
+//PATCH -> Update specific post (content)
+app.patch("/posts/:id", (req, res) => {
+    let { id } = req.params;
+    let newContent = req.body.content;
+    //console.log(newContent);
+    //update the data
+    let post = posts.find((p) => id === p.id); 
+    post.content = newContent;
+    console.log(post);
+    //console.log(id);
+    //res.send("PATCH request working");
+    res.redirect("/posts");
+});
+
+//request to edit post
+app.get("/posts/:id/edit", (req, res) => {
+    let { id } = req.params;
+    let post = posts.find((p) => id === p.id); 
+    res.render("edit.ejs", { post });
 });
 
 app.listen(port, () => {

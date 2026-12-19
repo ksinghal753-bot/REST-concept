@@ -14,8 +14,12 @@
             <h3 class="user">@ <%= post.username %></h3> <!-- shows username on webpage -->
             <h4 class="content"><%= post.content %></h4>  <!-- shows content on webpage -->
             <br />
+
             <!--To add a link to see the individual post in detail -->
             <a href="http://localhost:3000/posts/<%=post.id%>">See in detail</a>
+            
+            <!--To edit the post-->
+            <a href="http://localhost:3000/posts/<%=post.id%>/edit">Edit Post</a>
         </div>
     <% } %>
     <br>
