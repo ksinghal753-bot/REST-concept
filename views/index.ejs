@@ -17,9 +17,16 @@
 
             <!--To add a link to see the individual post in detail -->
             <a href="http://localhost:3000/posts/<%=post.id%>">See in detail</a>
-            
+            &nbsp;&nbsp;
             <!--To edit the post-->
             <a href="http://localhost:3000/posts/<%=post.id%>/edit">Edit Post</a>
+            &nbsp;&nbsp;
+
+            <!--Delete button-->
+            <form method="post" action="/posts/<%=post.id%>?_method=DELETE">
+            <button>Delete Post</button>
+            </form>
+
         </div>
     <% } %>
     <br>

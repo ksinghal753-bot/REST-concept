@@ -99,6 +99,14 @@ app.get("/posts/:id/edit", (req, res) => {
     res.render("edit.ejs", { post });
 });
 
+//to delete post
+app.delete("/posts/:id", (req, res) => {
+    let { id } = req.params;
+    posts = posts.filter((p) => id !== p.id);
+    //res.send("Delete seccess");
+    res.redirect("/posts");
+});
+
 app.listen(port, () => {
     console.log("Listening to port : 3000");
 });
