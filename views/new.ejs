@@ -1,0 +1,16 @@
+<!--for the GET & POST request to add new post and this is the step1 of it to take the details of the post in the form-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+</head>
+<body>
+    <form method="post" action="/posts"> <!--When click on Submit button then POST request call and add the new post-->
+        <input placeholder="enter username" name="username" /> <br /> <br />
+        <textarea placeholder="write your post" name="content"> </textarea> <br /> <br />
+        <button>Submit Post</button>
+    </form>
+</body>
+</html>
