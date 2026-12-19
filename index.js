@@ -45,7 +45,8 @@ app.post("/posts", (req, res) => {
     //adding new post data in the posts array
     let { username, content } = req.body;
     posts.push({ username, content });
-    res.send("Post request working");
+    //res.send("Post request working");
+    res.redirect("/posts"); //sending GET request and redirect to all posts page 
 });
 
 app.listen(port, () => {
