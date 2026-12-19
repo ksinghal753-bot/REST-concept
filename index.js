@@ -14,14 +14,18 @@ app.use(express.static(path.join(__dirname, "public")));
 //creating an array of posts
 let posts = [
     {
+        //adding id to posts 
+        id: "1a",
         username : "apnacollege",
         content : "I love coding",
     },
     {
+        id: "2b",
         username : "KanikaSinghal",
         content : "Hard work is important to achieve success",
     },
     {
+        id: "3c",
         username : "RahulKumar",
         content : "I got selecting for my 1st internship!",
     }
@@ -47,6 +51,18 @@ app.post("/posts", (req, res) => {
     posts.push({ username, content });
     //res.send("Post request working");
     res.redirect("/posts"); //sending GET request and redirect to all posts page 
+});
+
+//GET the posts through id 
+app.get("/posts/:id", (req, res) => {
+    let {id} = req.params;
+    console.log(id);
+    //finding correct id for the posts
+    let post = posts.find((p) => id === p.id); //compare the id written tot he actual posts id
+    //printing the post of that id
+    //console.log(post);
+    //res.send("request working");
+    res.render("show.ejs", { post });
 });
 
 app.listen(port, () => {
