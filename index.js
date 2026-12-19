@@ -3,6 +3,10 @@ const app = express();
 const port = 3000;
 const path = require("path");
 
+//reuiring uuid package to create new id's for new posts
+//const { v4: uuidv4 } = require('uuid'); //not working
+const crypto = require('crypto');
+
 //parsing every type of data
 app.use(express.urlencoded({ extended: true }));
 
@@ -15,17 +19,17 @@ app.use(express.static(path.join(__dirname, "public")));
 let posts = [
     {
         //adding id to posts 
-        id: "1a",
+        id: crypto.randomUUID(), //generating random id's
         username : "apnacollege",
         content : "I love coding",
     },
     {
-        id: "2b",
+        id: crypto.randomUUID(),
         username : "KanikaSinghal",
         content : "Hard work is important to achieve success",
     },
     {
-        id: "3c",
+        id: crypto.randomUUID(),
         username : "RahulKumar",
         content : "I got selecting for my 1st internship!",
     }
@@ -48,7 +52,10 @@ app.post("/posts", (req, res) => {
     //console.log(req.body);
     //adding new post data in the posts array
     let { username, content } = req.body;
-    posts.push({ username, content });
+    
+    //creating new id for new post
+    let id = crypto.randomUUID();
+    posts.push({ id, username, content });
     //res.send("Post request working");
     res.redirect("/posts"); //sending GET request and redirect to all posts page 
 });
